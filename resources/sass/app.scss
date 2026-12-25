@@ -1,2 +1,16 @@
 @import "bootstrap/scss/bootstrap";
 @import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+    --bc-bg-cream: #f8f9fc;
+    --bc-accent: #4b749f;
+    --bc-accent-soft: #e7eff7;
+}
+
+body {
+    background-color: var(--bc-bg-cream);
+}
+
+.navbar .nav-link.active {
+    color: var(--bc-accent);
+}
