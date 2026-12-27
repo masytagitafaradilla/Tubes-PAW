@@ -19,6 +19,7 @@ class UserSeeder extends Seeder
             'email' => 'admin@admin',
             'password' => bcrypt('adminadmin'),
             'peran' => 'admin',
+            'status_verifikasi' => 'terverifikasi',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
