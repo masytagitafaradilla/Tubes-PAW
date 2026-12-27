@@ -1,87 +1,34 @@
-<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+<nav class="navbar navbar-expand-md navbar-dark bg-primary">
     <div class="container">
-        <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="{{ url('/') }}">
-            <i class="bi bi-book-half text-primary"></i>
-            <span>Book Crossing Kampus</span>
-        </a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
-                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <a class="navbar-brand" href="{{ url('/') }}">
+            <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo" height="30" class="me-2">
+            </i>Bookspase</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->is('/') ? 'active fw-semibold' : '' }}" href="{{ url('/') }}">
-                        Katalog
-                    </a>
-                </li>
-
-                @auth
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('favorit.*') ? 'active fw-semibold' : '' }}"
-                           href="{{ Route::has('favorit.index') ? route('favorit.index') : '#' }}">
-                            Favorit
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('peminjaman.*') ? 'active fw-semibold' : '' }}"
-                           href="{{ Route::has('peminjaman.index') ? route('peminjaman.index') : '#' }}">
-                            Peminjaman Saya
-                        </a>
-                    </li>
+        <div class="collapse navbar-collapse" id="menu">
+            @auth
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/katalog') }}">Katalog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/peminjaman') }}">Peminjaman</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/favorit') }}">Favorit</a></li>
 
                     @if (auth()->user()->peran === 'admin')
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle {{ request()->is('admin*') ? 'active fw-semibold' : '' }}"
-                               href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Admin
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li>
-                                    <a class="dropdown-item" href="{{ Route::has('admin.dashboard') ? route('admin.dashboard') : '#' }}">
-                                        Dashboard
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="{{ Route::has('admin.buku.index') ? route('admin.buku.index') : '#' }}">
-                                        Kelola Buku
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="{{ Route::has('admin.peminjaman.index') ? route('admin.peminjaman.index') : '#' }}">
-                                        Antrean Pinjam
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url('/admin/buku') }}">Kelola Buku</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url('/admin/peminjaman') }}">Data Peminjaman</a></li>
                     @endif
-                @endauth
-            </ul>
+                </ul>
 
-            <div class="d-flex align-items-center gap-2">
-                @guest
-                    <a class="btn btn-outline-primary btn-sm" href="{{ Route::has('login') ? route('login') : '#' }}">
-                        Masuk
-                    </a>
-                    @if (Route::has('register'))
-                        <a class="btn btn-primary btn-sm" href="{{ route('register') }}">
-                            Daftar
-                        </a>
-                    @endif
-                @else
-                    <span class="small text-secondary d-none d-md-inline">
-                        {{ auth()->user()->nama_pengguna ?? auth()->user()->name }}
-                    </span>
-                    <form method="POST" action="{{ Route::has('logout') ? route('logout') : '#' }}" class="d-inline">
-                        @csrf
-                        <button type="submit" class="btn btn-outline-secondary btn-sm">
-                            Keluar
-                        </button>
-                    </form>
-                @endguest
-            </div>
+                <a class="btn btn-outline-light me-2" href="{{ url('/profil') }}">{{ auth()->user()->name }}</a>
+                <form action="{{ url('/keluar') }}" method="POST">
+                    @csrf
+                    <button class="btn btn-light">Keluar</button>
+                </form>
+            @else
+                <a class="btn btn-light ms-auto" href="{{ url('/masuk') }}">Masuk</a>
+            @endauth
         </div>
     </div>
 </nav>
