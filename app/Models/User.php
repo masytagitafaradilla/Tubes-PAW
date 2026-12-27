@@ -30,6 +30,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function terverifikasi()
+    {
+        return $this->status_verifikasi === 'terverifikasi';
+    }
+
     public function peminjaman()
     {
         return $this->hasMany(Peminjaman::class);
