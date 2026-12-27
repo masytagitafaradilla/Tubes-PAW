@@ -16,6 +16,13 @@ class DatabaseSeeder extends Seeder
             BukuSeeder::class,
         ]);
 
+        User::factory()->create([
+            'name' => 'Anggota',
+            'nama_pengguna' => 'anggota',
+            'email' => 'anggota@anggota',
+            'password' => bcrypt('anggota123'),
+        ]);
+
         User::factory()->count(5)->create();
 
         $bukuPertama = Buku::query()->orderBy('id')->first();
