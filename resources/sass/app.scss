@@ -3,3 +3,8 @@ $primary: #2b5363;
 @import "bootstrap/scss/bootstrap";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
+.halaman-masuk { min-height: 100vh; font-family: 'Manrope', sans-serif; background: linear-gradient(135deg, #e8f2ec, #f9f6ef); }
+.kartu-masuk { max-width: 420px; border-radius: 1rem; }
+.kepala-masuk { background: linear-gradient(160deg, #2b5363, #173540); }
+.teks-hijau { color: #b9e4cc; }
+.halaman-masuk .input-group-text { background: #e8f2ec; color: #2b5363; }
