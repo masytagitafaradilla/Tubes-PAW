@@ -6,7 +6,7 @@
     <title>{{ $judulHalaman ?? 'Bookspase' }}</title>
     @vite('resources/sass/app.scss')
 </head>
-<body class="bg-light">
+<body>
     @include('layouts.nav')
 
     <main class="container my-4">
