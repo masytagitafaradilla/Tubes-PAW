@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\MasukController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DaftarController;
 
 Route::view('/', 'beranda')->name('home');
 
@@ -11,3 +12,6 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/keluar', [MasukController::class, 'keluar'])->middleware('auth')->name('keluar');
+
+Route::get('/daftar', [DaftarController::class, 'tampilkanForm'])->name('daftar');
+Route::post('/daftar', [DaftarController::class, 'simpan']);
