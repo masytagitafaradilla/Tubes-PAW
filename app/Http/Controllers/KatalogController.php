@@ -3,46 +3,35 @@
 namespace App\Http\Controllers;
 
 use App\Models\Buku;
-use App\Models\Kategori;
+use App\Models\Peminjaman;
 use Illuminate\Http\Request;
 
 class KatalogController extends Controller
 {
     public function index(Request $request)
     {
-        $kategoriList = Kategori::orderBy('nama')->get();
+        $cari = $request->query('q');
+        $kategori = $request->query('kategori');
 
-        $query = Buku::with('kategori')->latest();
+        $daftarBuku = Buku::query()
+            ->withCount(['peminjaman as dipinjam' => fn ($q) => $q->whereNull('tanggal_kembali')])
+            ->when($cari, fn ($q) => $q->where(fn ($s) => $s
+                ->where('judul', 'like', "%$cari%")
+                ->orWhere('penulis', 'like', "%$cari%")))
+            ->when($kategori, fn ($q) => $q->where('kategori_id', $kategori))
+            ->get();
 
-        if ($request->filled('kategori')) {
-            $query->where('kategori_id', $request->integer('kategori'));
+        $statistik = [];
+        if ($request->user()) {
+            $milik = fn () => Peminjaman::where('user_id', $request->user()->id);
+            $statistik = [
+                ['Total Peminjaman', $milik()->count(), 'book'],
+                ['Sedang Dipinjam', $milik()->whereNull('tanggal_kembali')->count(), 'bookmark'],
+                ['Sudah Dikembalikan', $milik()->whereNotNull('tanggal_kembali')->count(), 'check-circle'],
+                ['Terlambat', $milik()->whereNull('tanggal_kembali')->whereDate('jatuh_tempo', '<', today())->count(), 'exclamation-triangle'],
+            ];
         }
 
-        if ($request->filled('q')) {
-            $kataKunci = trim($request->string('q'));
-            $query->where(function ($q) use ($kataKunci) {
-                $q->where('judul', 'like', "%{$kataKunci}%")
-                    ->orWhere('penulis', 'like', "%{$kataKunci}%");
-            });
-        }
-
-        $bukuList = $query->paginate(9)->withQueryString();
-
-        $favoritIds = auth()->check()
-            ? auth()->user()->favorit()->pluck('buku.id')->all()
-            : [];
-
-        return view('katalog.index', compact('bukuList', 'kategoriList', 'favoritIds'));
-    }
-
-    public function show(Buku $buku)
-    {
-        $buku->load('kategori');
-
-        $isFavorit = auth()->check()
-            ? auth()->user()->favorit()->where('buku.id', $buku->id)->exists()
-            : false;
-
-        return view('katalog.show', compact('buku', 'isFavorit'));
+        return view('beranda', compact('daftarBuku', 'statistik', 'cari', 'kategori'));
     }
 }

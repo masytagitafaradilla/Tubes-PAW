@@ -1,10 +1,20 @@
 $primary: #2b5363;
+$body-bg: #f9f6ef;
 
 @import "bootstrap/scss/bootstrap";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
+//hal login
 .halaman-masuk { min-height: 100vh; font-family: 'Manrope', sans-serif; background: linear-gradient(135deg, #e8f2ec, #f9f6ef); }
 .kartu-masuk { max-width: 420px; border-radius: 1rem; }
 .kepala-masuk { background: linear-gradient(160deg, #2b5363, #173540); }
 .teks-hijau { color: #b9e4cc; }
 .halaman-masuk .input-group-text { background: #e8f2ec; color: #2b5363; }
+
+//hal beranda
+.banner { background: #e2efe9; border-radius: 1.5rem; }
+.ikon-banner { font-size: 12rem; }
+.kartu-statistik { background: linear-gradient(160deg, #2b5363, #173540); border-radius: .75rem; }
+.sampul { height: 180px; border-radius: .75rem; padding: 1rem; color: #fff; font-weight: 800; text-align: center; text-transform: uppercase; }
+$warna: #334a2b, #a8743f, #4b5aa3, #1d4866, #8a6d3b, #4d2325;
+@for $i from 0 through 5 { .warna-#{$i} { background: nth($warna, $i + 1); } }
