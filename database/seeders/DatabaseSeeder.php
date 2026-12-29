@@ -23,8 +23,8 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('anggota123'),
         ]);
 
-        User::factory()->count(5)->create();
-        Peminjaman::factory()->count(10)->create();
+        User::factory()->count(10)->create();
+        Peminjaman::factory()->count(15)->create();
 
         $bukuPertama = Buku::query()->orderBy('id')->first();
         $bukuKedua = Buku::query()->orderBy('id')->skip(1)->first() ?? $bukuPertama;
